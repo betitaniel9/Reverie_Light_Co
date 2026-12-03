@@ -6,34 +6,168 @@
   const nav = document.getElementById("mainNav");
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ---------- Work-in-progress modal for unfinished links ---------- */
+  /* ---------- "Coming soon" modal for shop and social links ---------- */
   const wipModalEl = document.getElementById("wipModal");
   const wipModal = new bootstrap.Modal(wipModalEl);
   const wipSection = document.getElementById("wipSection");
 
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-wip]");
-    if (!trigger || e.target.closest(".rv-fav")) return;
+    if (!trigger) return;
     e.preventDefault();
     wipSection.textContent = trigger.dataset.wip;
     collapseMobileNav();
     wipModal.show();
   });
 
-  /* ---------- Wishlist hearts ---------- */
   const toast = new bootstrap.Toast(document.getElementById("rvToast"), { delay: 2200 });
   const toastText = document.getElementById("rvToastText");
+  function showToast(text) {
+    toastText.textContent = text;
+    toast.show();
+  }
+  function readStore(key) {
+    try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
+  }
 
-  document.querySelectorAll(".rv-fav").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const active = btn.classList.toggle("active");
-      btn.querySelector("i").className = active ? "bi bi-heart-fill" : "bi bi-heart";
-      const name = btn.closest(".rv-product").dataset.wip;
-      toastText.textContent = active ? `${name} added to wishlist` : `${name} removed from wishlist`;
-      toast.show();
+  /* ---------- Sparks: little bursts of light (cursor clicks, switch flicks, vouches) ---------- */
+  const MAX_SPARKS = 60;
+  let liveSparks = 0;
+  function spark(x, y, { color = "#f3c27a", size = 6, dx = 0, dy = 0, dur = 800, glyph = "", rot = 0 } = {}) {
+    if (reduceMotion || liveSparks >= MAX_SPARKS) return;
+    const s = document.createElement("span");
+    s.className = glyph ? "rv-spark is-glyph" : "rv-spark";
+    if (glyph) s.textContent = glyph;
+    s.style.cssText = `left:${x}px;top:${y}px;--c:${color};--s:${size}px;--dx:${dx}px;--dy:${dy}px;--d:${dur}ms;--r:${rot}deg`;
+    s.setAttribute("aria-hidden", "true");
+    liveSparks++;
+    s.addEventListener("animationend", () => { s.remove(); liveSparks--; }, { once: true });
+    document.body.appendChild(s);
+  }
+  function burst(x, y, { color = "#f3c27a", count = 10, spread = 60, glyph = "", size } = {}) {
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + Math.random() * 0.6;
+      const r = spread * (0.55 + Math.random() * 0.6);
+      spark(x, y, {
+        color,
+        glyph,
+        size: size || (glyph ? 10 + Math.random() * 8 : 4 + Math.random() * 5),
+        dx: Math.cos(a) * r,
+        dy: Math.sin(a) * r - (glyph ? 20 : 0),
+        dur: 700 + Math.random() * 500,
+        rot: glyph ? (Math.random() - 0.5) * 90 : 0,
+      });
+    }
+  }
+  function burstFrom(el, opts) {
+    const r = el.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, opts);
+  }
+
+  /* ---------- Dual Mode Lamp demo: flick the switches on the base (up = on, down = off) ---------- */
+  const demo = document.getElementById("lampDemo");
+  const demoStatus = document.getElementById("demoStatus");
+  const demoSwitches = [...demo.querySelectorAll(".rv-toggle")];
+  const DEMO_TEXT = {
+    off: "<strong>Lights off.</strong> Flick a switch up to turn on the lamp.",
+    warm: "<strong>Warm white.</strong> A soft light under the head, gentle enough to sleep by.",
+    cool: "<strong>White.</strong> A bright light around the head for studying and reading.",
+    both: "<strong>Both lights.</strong> Turn on both switches when more light is needed.",
+  };
+
+  function flick(sw) {
+    const on = sw.getAttribute("aria-pressed") !== "true";
+    sw.setAttribute("aria-pressed", String(on));
+    demo.classList.toggle(`${sw.dataset.light}-on`, on);
+    demo.classList.remove("is-untouched");
+    const warm = demo.classList.contains("warm-on");
+    const cool = demo.classList.contains("cool-on");
+    demoStatus.innerHTML = DEMO_TEXT[warm && cool ? "both" : warm ? "warm" : cool ? "cool" : "off"];
+    if (on) burstFrom(sw, { color: sw.dataset.light === "warm" ? "#ffb04a" : "#e6eeff", count: 12, spread: 55 });
+  }
+  demoSwitches.forEach((sw) => {
+    sw.addEventListener("click", () => flick(sw));
+    sw.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        flick(sw);
+      }
     });
   });
+
+  /* ---------- Vouch buttons on upcoming lamps ---------- */
+  const vouchedProducts = new Set(readStore("rvVouchedProducts"));
+  function paintVouchBtn(btn, on) {
+    btn.setAttribute("aria-pressed", String(on));
+    btn.querySelector("i").className = on ? "bi bi-hand-thumbs-up-fill" : "bi bi-hand-thumbs-up";
+    btn.querySelector("span").textContent = on ? "Vouched" : "Vouch";
+  }
+  document.querySelectorAll(".rv-vouch-btn").forEach((btn) => {
+    const name = btn.dataset.product;
+    paintVouchBtn(btn, vouchedProducts.has(name));
+    btn.addEventListener("click", () => {
+      const on = !vouchedProducts.has(name);
+      on ? vouchedProducts.add(name) : vouchedProducts.delete(name);
+      localStorage.setItem("rvVouchedProducts", JSON.stringify([...vouchedProducts]));
+      paintVouchBtn(btn, on);
+      btn.classList.remove("pop");
+      void btn.offsetWidth; // restart the pop animation
+      btn.classList.add("pop");
+      if (on) burstFrom(btn, { glyph: "♥", color: "#ffb04a", count: 7, spread: 50 });
+      showToast(on ? `You vouched for the ${name}. Thank you!` : `Vouch removed from the ${name}.`);
+    });
+  });
+
+  /* ---------- Leave a vouch (kept in this browser; there is no backend) ---------- */
+  const vForm = document.getElementById("vouchForm");
+  const vWall = document.getElementById("vouchWall");
+  const vEmpty = document.getElementById("vouchEmpty");
+  const vFields = { name: document.getElementById("vName"), msg: document.getElementById("vMsg") };
+  const vUse = document.getElementById("vUse");
+
+  function renderVouch(v) {
+    const card = document.createElement("article");
+    card.className = "rv-vouch-card";
+    const p = document.createElement("p");
+    p.textContent = `“${v.message}”`;
+    const foot = document.createElement("footer");
+    const who = document.createElement("strong");
+    who.textContent = v.name;
+    const tag = document.createElement("span");
+    tag.className = "rv-vouch-tag";
+    tag.textContent = v.use;
+    foot.append(who, tag);
+    card.append(p, foot);
+    vWall.prepend(card);
+    vEmpty.hidden = true;
+  }
+  readStore("rvVouches").forEach(renderVouch);
+
+  vForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nameOk = vFields.name.value.trim().length > 1;
+    const msgOk = vFields.msg.value.trim().length >= 10;
+    vFields.name.classList.toggle("is-invalid", !nameOk);
+    vFields.msg.classList.toggle("is-invalid", !msgOk);
+    if (!nameOk || !msgOk) {
+      (nameOk ? vFields.msg : vFields.name).focus();
+      return;
+    }
+    const vouch = {
+      name: vFields.name.value.trim(),
+      use: vUse.value,
+      message: vFields.msg.value.trim(),
+      at: new Date().toISOString(),
+    };
+    const all = readStore("rvVouches");
+    all.push(vouch);
+    localStorage.setItem("rvVouches", JSON.stringify(all));
+    renderVouch(vouch);
+    burstFrom(vForm.querySelector('button[type="submit"]'), { glyph: "✦", color: "#f3c27a", count: 10, spread: 70 });
+    vForm.reset();
+    showToast(`Thanks for your vouch, ${vouch.name.split(" ")[0]}!`);
+  });
+  Object.values(vFields).forEach((el) => el.addEventListener("input", () => el.classList.remove("is-invalid")));
 
   /* ---------- Navbar: scrolled state, active link, mobile collapse ---------- */
   const navLinks = document.getElementById("navLinks");
@@ -86,63 +220,13 @@
     msg.className = "rv-news-msg ok";
     msg.textContent = already
       ? "You're already on the list. Thanks for staying in the loop!"
-      : "Thank you! You're subscribed to exclusive updates and offers.";
+      : "Thank you! We'll let you know the moment REVERIE launches.";
     form.reset();
   });
   email.addEventListener("input", () => {
     form.classList.remove("is-invalid");
     msg.textContent = "";
   });
-
-  /* ---------- Contact form ---------- */
-  const cForm = document.getElementById("contactForm");
-  const cMsg = document.getElementById("contactMsg");
-  const cFields = {
-    name: document.getElementById("cName"),
-    email: document.getElementById("cEmail"),
-    msg: document.getElementById("cMsg"),
-  };
-  const cRules = {
-    name: (v) => v.trim().length > 1,
-    email: (v) => EMAIL_RE.test(v.trim()),
-    msg: (v) => v.trim().length >= 10,
-  };
-
-  cForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    let firstBad = null;
-    Object.entries(cFields).forEach(([key, el]) => {
-      const valid = cRules[key](el.value);
-      el.classList.toggle("is-invalid", !valid);
-      if (!valid && !firstBad) firstBad = el;
-    });
-    if (firstBad) {
-      cMsg.textContent = "";
-      firstBad.focus();
-      return;
-    }
-
-    // No backend yet: keep a local copy so nothing typed is lost.
-    const inbox = JSON.parse(localStorage.getItem("rvMessages") || "[]");
-    inbox.push({
-      name: cFields.name.value.trim(),
-      email: cFields.email.value.trim(),
-      phone: document.getElementById("cPhone").value.trim(),
-      topic: document.getElementById("cTopic").value,
-      message: cFields.msg.value.trim(),
-      sentAt: new Date().toISOString(),
-    });
-    localStorage.setItem("rvMessages", JSON.stringify(inbox));
-
-    cMsg.textContent = `Thanks, ${cFields.name.value.trim().split(" ")[0]}! We'll be in touch soon.`;
-    cForm.reset();
-  });
-  Object.values(cFields).forEach((el) =>
-    el.addEventListener("input", () => {
-      el.classList.remove("is-invalid");
-      cMsg.textContent = "";
-    })
-  );
 
   /* ---------- Abstract-art backdrop (canvas) ---------- */
   const canvas = document.getElementById("rvAbstract");
@@ -288,6 +372,102 @@
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("in"));
+  }
+
+  /* ---------- Fireflies drifting through the page ---------- */
+  if (!reduceMotion) {
+    const flies = document.createElement("div");
+    flies.className = "rv-fireflies";
+    flies.setAttribute("aria-hidden", "true");
+    const count = window.innerWidth < 768 ? 8 : 14;
+    for (let i = 0; i < count; i++) {
+      const f = document.createElement("span");
+      f.className = "rv-firefly";
+      const d = 12 + Math.random() * 14;
+      f.style.cssText =
+        `left:${Math.random() * 100}%;top:${20 + Math.random() * 85}%;` +
+        `--s:${3 + Math.random() * 3}px;--d:${d}s;--delay:${-Math.random() * d}s;` +
+        `--x1:${(Math.random() - 0.5) * 80}px;--x2:${(Math.random() - 0.5) * 120}px`;
+      flies.appendChild(f);
+    }
+    document.body.appendChild(flies);
+  }
+
+  /* ---------- Cute light cursor: a glowing arrow with a trailing light pool ---------- */
+  if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.documentElement.classList.add("rv-has-cursor");
+    const dot = document.createElement("div");
+    const halo = document.createElement("div");
+    // two shapes: a pointer arrow (tip at 2,2) and, over clickable things, a pointing hand (fingertip at 9,1.5);
+    // CSS lines each tip up with the mouse position
+    dot.innerHTML =
+      '<svg class="rv-cur-arrow" viewBox="0 0 22 28" width="22" height="28">' +
+      '<defs>' +
+      '<linearGradient id="rvArrowWarm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#ffe2b0"/><stop offset="1" stop-color="#f3b25e"/></linearGradient>' +
+      '<linearGradient id="rvArrowCool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef3ff"/><stop offset="1" stop-color="#c9d8ff"/></linearGradient>' +
+      '</defs>' +
+      '<path class="rv-arrow-fill rv-arrow-edge" d="M2 2 L2 22.5 L7.4 17.4 L10.9 25.6 L14.7 24 L11.2 15.9 L18.6 15.9 Z" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '</svg>' +
+      '<svg class="rv-cur-hand" viewBox="0 0 24 28" width="24" height="28">' +
+      '<path class="rv-arrow-fill rv-arrow-edge" stroke-width="1.2" stroke-linejoin="round" d="M9 1.5 C10.4 1.5 11.3 2.5 11.3 3.9 V11 C11.7 10.6 12.3 10.4 12.9 10.4 C14 10.4 14.8 11.1 15 12 C15.4 11.7 15.9 11.5 16.5 11.5 C17.6 11.5 18.4 12.3 18.6 13.2 C19 13 19.4 12.9 19.8 12.9 C21.1 12.9 22 13.9 22 15.2 V19.5 C22 23.5 19.3 26.5 15.3 26.5 H12.6 C10.3 26.5 8.6 25.6 7.3 23.9 L2.9 18 C2.2 17 2.4 15.7 3.3 15 C4.2 14.3 5.5 14.4 6.2 15.3 L6.7 15.9 V3.9 C6.7 2.5 7.6 1.5 9 1.5 Z"/>' +
+      '<path class="rv-hand-lines" d="M11.3 11 V16.2 M15 12 V16.4 M18.6 13.2 V16.6"/>' +
+      '</svg>';
+    dot.className = "rv-cursor is-hidden";
+    halo.className = "rv-cursor-halo is-hidden";
+    dot.setAttribute("aria-hidden", "true");
+    halo.setAttribute("aria-hidden", "true");
+    document.body.append(halo, dot);
+
+    const INTERACTIVE = "a, button, [role='button'], label, select, summary, [data-bs-toggle]";
+    const NATIVE = "input, textarea, iframe"; // keep the system cursor where people type or watch
+    let mx = -100, my = -100, hx = -100, hy = -100;
+    let lastTrail = 0, cursorTicking = false;
+
+    function setBoth(cls, on) {
+      dot.classList.toggle(cls, on);
+      halo.classList.toggle(cls, on);
+    }
+    function moveCursor() {
+      hx += (mx - hx) * 0.18;
+      hy += (my - hy) * 0.18;
+      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      halo.style.transform = `translate3d(${hx}px, ${hy}px, 0)`;
+      if (Math.abs(mx - hx) > 0.3 || Math.abs(my - hy) > 0.3) requestAnimationFrame(moveCursor);
+      else cursorTicking = false;
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      const fast = Math.hypot(e.clientX - mx, e.clientY - my) > 14;
+      mx = e.clientX;
+      my = e.clientY;
+      const t = e.target instanceof Element ? e.target : null;
+      const native = !!(t && t.closest(NATIVE));
+      setBoth("is-hidden", native);
+      setBoth("is-hover", !!(t && !native && t.closest(INTERACTIVE)));
+      setBoth("is-cool", !!(t && t.closest(".rv-toggle-cool")));
+      if (!cursorTicking) {
+        cursorTicking = true;
+        requestAnimationFrame(moveCursor);
+      }
+      // a sprinkle of fairy dust when the light moves quickly
+      const now = performance.now();
+      if (fast && !native && now - lastTrail > 45) {
+        lastTrail = now;
+        spark(mx + (Math.random() - 0.5) * 8, my + (Math.random() - 0.5) * 8, {
+          size: 2 + Math.random() * 3,
+          dx: (Math.random() - 0.5) * 16,
+          dy: 14 + Math.random() * 18,
+          dur: 600 + Math.random() * 300,
+        });
+      }
+    });
+    document.addEventListener("mousedown", () => setBoth("is-down", true));
+    document.addEventListener("mouseup", () => setBoth("is-down", false));
+    document.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest(NATIVE)) return;
+      burst(e.clientX, e.clientY, { count: 7, spread: 26, color: dot.classList.contains("is-cool") ? "#e6eeff" : "#f3c27a" });
+    });
+    document.documentElement.addEventListener("mouseleave", () => setBoth("is-hidden", true));
   }
 
   /* ---------- Parallax ---------- */

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reverie Lighting Co. | Timeless Design, Lasting Elegance</title>
-  <meta name="description" content="Reverie Lighting Co. curates premium floor, table, pendant and decoration lamps designed to elevate every space.">
+  <title>REVERIE Lighting Co. | One lamp, day and night.</title>
+  <meta name="description" content="REVERIE Dual Mode Lamp: one rechargeable lamp with a warm night light and a bright study light, charged by two solar panels or Type C. Works during brownouts.">
   <link rel="icon" href="images/Reverie%20Lighting%20Co.%20Logo.png">
 
   <!-- Bootstrap 5 + Icons -->
@@ -29,7 +29,7 @@
       <div class="rv-loader-line"><span></span></div>
     </div>
   </div>
-  <noscript><style>.rv-loader{display:none}.reveal{opacity:1;transform:none;filter:none}body.is-loading{overflow:auto}body.is-loading .rv-nav,body.is-loading .rv-layer-lamp,body.is-loading .rv-layer-bg,body.is-loading .rv-scroll-cue{translate:none;scale:none;opacity:1;filter:none}.rv-hero-title{opacity:1;transform:none;filter:none;letter-spacing:.02em}</style></noscript>
+  <noscript><style>.rv-loader{display:none}.reveal{opacity:1;transform:none;filter:none}body.is-loading{overflow:auto}body.is-loading .rv-nav,body.is-loading .rv-layer-lamp,body.is-loading .rv-layer-bg,body.is-loading .rv-scroll-cue,body.is-loading .rv-hero-tag{translate:none;scale:none;opacity:1;filter:none}.rv-hero-title{opacity:1;transform:none;filter:none;letter-spacing:.02em}</style></noscript>
 
   <!-- Moving abstract-art backdrop (drawn in main.js) -->
   <canvas id="rvAbstract" class="rv-abstract" aria-hidden="true"></canvas>
@@ -37,7 +37,7 @@
   <!-- ============ NAVBAR ============ -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top rv-nav" id="mainNav">
     <div class="container-fluid px-3 px-lg-4">
-      <a class="navbar-brand" href="#home" aria-label="Reverie Lighting Co. home">
+      <a class="navbar-brand" href="#home" aria-label="REVERIE Lighting Co. home">
         <img src="images/Reverie%20Lighting%20Co.%20Logo.png" alt="Reverie" class="rv-logo">
       </a>
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
@@ -45,12 +45,13 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse justify-content-center" id="navLinks">
-        <ul class="navbar-nav gap-lg-4 text-center">
+        <ul class="navbar-nav gap-lg-3 text-center">
           <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#categories">Shop</a></li>
-          <li class="nav-item"><a class="nav-link" href="#collection">Collection</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lamp">The Lamp</a></li>
+          <li class="nav-item"><a class="nav-link" href="#vouches">Vouches</a></li>
+          <li class="nav-item"><a class="nav-link" href="#future">Coming Soon</a></li>
           <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#work">Our Work</a></li>
         </ul>
       </div>
       <!-- spacer keeps links centred on desktop -->
@@ -70,13 +71,135 @@
       </h1>
     </div>
     <div class="rv-layer rv-layer-lamp" data-depth="0.15" data-mouse="30" aria-hidden="true"></div>
-    <a href="#categories" class="rv-scroll-cue" aria-label="Scroll down">
+    <p class="rv-hero-tag">One lamp, day and night.</p>
+    <a href="#lamp" class="rv-scroll-cue" aria-label="Scroll down">
       <span></span>
     </a>
   </header>
 
-  <!-- ============ SHOP BY CATEGORY ============ -->
-  <section class="rv-categories py-5" id="categories">
+  <!-- ============ THE LAMP (main product + interactive switch demo) ============ -->
+  <section class="rv-featured py-5" id="lamp">
+    <div class="rv-featured-glow" data-speed="-0.15"></div>
+    <!-- Abstract art: organic morphing blobs + flowing gold waves -->
+    <div class="rv-art rv-art-collection" data-speed="-0.08" aria-hidden="true">
+      <span class="rv-blob rv-blob-1"></span>
+      <span class="rv-blob rv-blob-2"></span>
+      <span class="rv-blob rv-blob-3"></span>
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <g fill="none" stroke="#f3c27a" stroke-linecap="round">
+          <path class="rv-wave" d="M-100 640 C200 540 420 760 720 650 S1200 520 1540 620" stroke-opacity=".28" stroke-width="1.6"/>
+          <path class="rv-wave rv-wave-2" d="M-100 690 C240 600 460 800 760 700 S1220 580 1540 680" stroke-opacity=".18" stroke-width="1.2"/>
+          <path class="rv-wave rv-wave-3" d="M-100 230 C260 320 520 120 820 210 S1240 330 1540 220" stroke-opacity=".2" stroke-width="1.4"/>
+          <path class="rv-wave rv-wave-4" d="M-100 280 C300 360 560 170 860 260 S1260 370 1540 270" stroke-opacity=".12" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+    <div class="container-xl py-lg-5 position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal reveal-left">
+          <p class="rv-eyebrow">Introducing the REVERIE Dual Mode Lamp</p>
+          <h2 class="rv-display">One Lamp. Day and Night.</h2>
+          <p class="rv-lead">One lamp with two lights. A <strong>warm white light</strong> for rest and sleep, and a <strong>white light</strong> for studying. Each light has its own switch, and both can be on at the same time.</p>
+          <p class="rv-lead">It runs on a rechargeable battery that charges from <strong>two solar panels</strong> or a <strong>Type C charger</strong>, so it keeps working during brownouts.</p>
+
+          <ul class="rv-chips list-unstyled">
+            <li><i class="bi bi-circle-half"></i> 2 lights, 2 switches</li>
+            <li><i class="bi bi-sun"></i> Solar + Type C</li>
+            <li><i class="bi bi-lightning-charge"></i> Brownout ready</li>
+          </ul>
+
+          <div class="d-flex flex-wrap align-items-center gap-4 mt-4 pt-2">
+            <a href="#features" class="btn rv-btn-glow">See Features <i class="bi bi-arrow-right"></i></a>
+            <button type="button" class="btn rv-btn-outline rv-btn-made" data-bs-toggle="modal" data-bs-target="#makingModal"><i class="bi bi-pencil"></i> How It Was Made</button>
+            <a href="#work" class="rv-link">Watch the Ad</a>
+          </div>
+        </div>
+
+        <div class="col-lg-6 reveal reveal-right" style="--delay:.15s">
+          <div class="rv-demo warm-on is-untouched" id="lampDemo">
+            <svg class="rv-demo-svg" viewBox="0 0 460 480" role="group" aria-labelledby="demoTitle">
+              <title id="demoTitle">REVERIE Dual Mode Lamp with two flick switches on the base</title>
+              <defs>
+                <linearGradient id="lampSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9c0b3"/><stop offset=".4" stop-color="#f4efe8"/><stop offset=".75" stop-color="#ddd5ca"/><stop offset="1" stop-color="#ada395"/></linearGradient>
+                <linearGradient id="lampTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f4ee"/><stop offset="1" stop-color="#e0d8cd"/></linearGradient>
+                <linearGradient id="panelFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f4372"/><stop offset="1" stop-color="#1b2848"/></linearGradient>
+                <linearGradient id="coneWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffae4a" stop-opacity=".62"/><stop offset=".65" stop-color="#e8953c" stop-opacity=".22"/><stop offset="1" stop-color="#e8953c" stop-opacity="0"/></linearGradient>
+                <linearGradient id="coneCool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecf4" stop-opacity=".42"/><stop offset=".7" stop-color="#cfd4e0" stop-opacity=".14"/><stop offset="1" stop-color="#cfd4e0" stop-opacity="0"/></linearGradient>
+                <radialGradient id="haloCool"><stop offset="0" stop-color="#ffffff" stop-opacity=".32"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+                <radialGradient id="haloWarm"><stop offset="0" stop-color="#ffb04a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient>
+                <filter id="ledBlur" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="5"/></filter>
+                <filter id="switchGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+              </defs>
+
+              <!-- light: halos and cones (behind the lamp) -->
+              <ellipse class="rv-on-cool" cx="230" cy="120" rx="230" ry="120" fill="url(#haloCool)"/>
+              <path class="rv-on-cool" d="M62 100 L398 100 L460 478 L0 478 Z" fill="url(#coneCool)"/>
+              <path class="rv-on-warm" d="M86 192 L374 192 L436 476 L24 476 Z" fill="url(#coneWarm)"/>
+
+              <!-- floor shadow -->
+              <ellipse cx="230" cy="466" rx="168" ry="13" fill="#000" opacity=".5"/>
+
+              <!-- base -->
+              <path d="M104 378 V432 A126 26 0 0 0 356 432 V378 Z" fill="url(#lampSide)"/>
+              <ellipse cx="230" cy="378" rx="126" ry="26" fill="url(#lampTop)"/>
+              <ellipse class="rv-on-warm" cx="230" cy="378" rx="126" ry="26" fill="#ffc98a" fill-opacity=".42"/>
+              <ellipse class="rv-on-cool" cx="230" cy="378" rx="126" ry="26" fill="#ffffff" fill-opacity=".22"/>
+
+              <!-- the two flick switches on the base: click (or Enter / Space) to flick up = on, down = off -->
+              <g class="rv-toggle rv-toggle-warm" data-light="warm" transform="translate(196 431)" role="button" tabindex="0" aria-pressed="true" aria-label="Switch 1: warm white light">
+                <rect class="rv-toggle-glow" x="-27" y="-32" width="54" height="64" rx="16" filter="url(#switchGlow)"/>
+                <rect x="-23" y="-28" width="46" height="56" fill="transparent"/>
+                <rect x="-17" y="-21" width="34" height="42" rx="6" fill="#8c8478"/>
+                <rect class="rv-toggle-ring" x="-16.5" y="-20.5" width="33" height="41" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".2"/>
+                <rect x="-6" y="-13" width="12" height="26" rx="5" fill="#1e1a16"/>
+                <g class="rv-lever"><rect x="-2.2" y="-13" width="4.4" height="13" rx="2.2" fill="#e6e0d6"/><circle class="rv-knob" cy="-13" r="3.6" fill="#fbf8f3"/></g>
+              </g>
+              <g class="rv-toggle rv-toggle-cool" data-light="cool" transform="translate(264 431)" role="button" tabindex="0" aria-pressed="false" aria-label="Switch 2: white light">
+                <rect class="rv-toggle-glow" x="-27" y="-32" width="54" height="64" rx="16" filter="url(#switchGlow)"/>
+                <rect x="-23" y="-28" width="46" height="56" fill="transparent"/>
+                <rect x="-17" y="-21" width="34" height="42" rx="6" fill="#8c8478"/>
+                <rect class="rv-toggle-ring" x="-16.5" y="-20.5" width="33" height="41" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".2"/>
+                <rect x="-6" y="-13" width="12" height="26" rx="5" fill="#1e1a16"/>
+                <g class="rv-lever"><rect x="-2.2" y="-13" width="4.4" height="13" rx="2.2" fill="#e6e0d6"/><circle class="rv-knob" cy="-13" r="3.6" fill="#fbf8f3"/></g>
+              </g>
+
+              <!-- column -->
+              <rect x="217" y="190" width="26" height="190" fill="url(#lampSide)"/>
+              <ellipse cx="230" cy="379" rx="18" ry="6" fill="#a39a8d"/>
+
+              <!-- head -->
+              <path d="M70 72 V178 A160 26 0 0 0 390 178 V72 Z" fill="url(#lampSide)"/>
+              <ellipse cx="230" cy="72" rx="160" ry="26" fill="url(#lampTop)"/>
+
+              <!-- warm white LED: under the head (Switch 1) -->
+              <ellipse class="rv-on-warm" cx="230" cy="204" rx="176" ry="26" fill="url(#haloWarm)"/>
+              <path class="rv-led rv-led-warm" d="M82 182 A148 22 0 0 0 378 182" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+              <path class="rv-on-warm" d="M82 182 A148 22 0 0 0 378 182" fill="none" stroke="#ffb347" stroke-width="12" stroke-linecap="round" filter="url(#ledBlur)"/>
+
+              <!-- white LED: a ring around the head (Switch 2) -->
+              <path class="rv-led rv-led-cool" d="M66 100 A164 26 0 0 0 394 100" fill="none" stroke-width="5" stroke-linecap="round"/>
+              <path class="rv-on-cool" d="M66 100 A164 26 0 0 0 394 100" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" filter="url(#ledBlur)"/>
+
+              <!-- two solar panels on top -->
+              <path d="M128 59 L219 58 L219 87 L117 88 Z" fill="url(#panelFill)" stroke="#4a6196"/>
+              <path d="M244 58 L324 59 L345 88 L243 87 Z" fill="url(#panelFill)" stroke="#4a6196"/>
+              <path d="M158 59 L151 88 M188 58 L185 88 M122 73 L219 72.5 M271 58 L277 88 M297 59 L311 88 M243 72.5 L334 73" stroke="#4a6196" stroke-width="1.2"/>
+            </svg>
+
+            <div class="rv-legend" aria-hidden="true">
+              <span class="rv-legend-warm"><i></i><strong>Switch 1</strong> Warm white</span>
+              <span class="rv-legend-cool"><i></i><strong>Switch 2</strong> White</span>
+            </div>
+            <p class="rv-demo-status" id="demoStatus" aria-live="polite"><strong>Warm white.</strong> A soft light under the head, gentle enough to sleep by.</p>
+            <p class="rv-demo-hint">Flick the switches</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES, BENEFITS, COMPARISON ============ -->
+  <section class="rv-categories py-5" id="features">
     <!-- Abstract art: geometric gold line-work (light rays, orbit rings, floating shade outlines) -->
     <div class="rv-art rv-art-shop" data-speed="0.12" aria-hidden="true">
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
@@ -95,7 +218,6 @@
             <stop offset="1" stop-color="#f3c27a" stop-opacity="0"/>
           </linearGradient>
         </defs>
-
         <g fill="none" stroke="#e8a24a">
           <g class="rv-spin" style="transform-origin:1270px 170px">
             <circle cx="1270" cy="170" r="210" stroke-opacity=".22"/>
@@ -108,20 +230,6 @@
             <path d="M-10 590 A205 205 0 0 1 345 790" stroke-opacity=".28" stroke-width="2"/>
           </g>
         </g>
-
-        <!-- floating lamp-shade outlines -->
-        <g fill="none" stroke="#f3c27a" stroke-width="1.4">
-          <g transform="translate(210 170)"><g class="rv-float">
-            <path d="M-34 0 H34 L54 56 H-54 Z" stroke-opacity=".35"/><line x1="0" y1="56" x2="0" y2="110" stroke-opacity=".25"/>
-          </g></g>
-          <g transform="translate(1180 690)"><g class="rv-float" style="animation-delay:-3s">
-            <path d="M-26 0 H26 L40 42 H-40 Z" stroke-opacity=".3"/><line x1="0" y1="42" x2="0" y2="84" stroke-opacity=".2"/>
-          </g></g>
-          <g transform="translate(760 820)"><g class="rv-float" style="animation-delay:-6s">
-            <path d="M0 0 L30 46 H-30 Z" stroke-opacity=".25"/>
-          </g></g>
-        </g>
-
         <g fill="#f3c27a" class="rv-twinkle">
           <circle cx="420" cy="120" r="2"/><circle cx="980" cy="90" r="1.6"/><circle cx="1080" cy="420" r="2.2"/>
           <circle cx="330" cy="520" r="1.6"/><circle cx="620" cy="300" r="1.4"/><circle cx="1360" cy="560" r="2"/>
@@ -131,116 +239,191 @@
     <div class="container-xl py-lg-4">
       <div class="rv-section-heading reveal">
         <span class="line"></span>
-        <h2>Shop by Category</h2>
+        <h2>Features</h2>
         <span class="line"></span>
       </div>
 
       <div class="row g-4 mt-2">
-        <div class="col-6 col-lg-4 reveal">
-          <a href="#" class="rv-cat rv-cat-tall rv-cat-r-tl" data-wip="Floor Lamps">
-            <div class="rv-cat-img" data-speed="0.08"
-                 style="background-image:url('images/Lamps/Floor%20Lamp.jfif')"></div>
-            <span class="rv-cat-label">Floor Lamp <i class="bi bi-arrow-right"></i></span>
-          </a>
+        <div class="col-sm-6 col-lg-4 reveal" style="--delay:0s">
+          <div class="rv-feature rv-feature-warm"><i class="bi bi-moon-stars"></i><h3>Warm white light <span>Switch 1</span></h3><p>Soft, calm light for sleeping, relaxing and moving around at night.</p></div>
         </div>
-        <div class="col-6 col-lg-4 reveal" style="--delay:.1s">
-          <a href="#" class="rv-cat rv-cat-tall rv-cat-r-br" data-wip="Table Lamps">
-            <div class="rv-cat-img" data-speed="0.08"
-                 style="background-image:url('images/Lamps/Table%20Lamp.jfif')"></div>
-            <span class="rv-cat-label">Table Lamp <i class="bi bi-arrow-right"></i></span>
-          </a>
+        <div class="col-sm-6 col-lg-4 reveal" style="--delay:.08s">
+          <div class="rv-feature rv-feature-cool"><i class="bi bi-brightness-high"></i><h3>White light <span>Switch 2</span></h3><p>Bright, clear light for studying, reading and working.</p></div>
         </div>
-        <div class="col-12 col-lg-4">
-          <div class="row g-4 h-100">
-            <div class="col-6 col-lg-12 reveal" style="--delay:.2s">
-              <a href="#" class="rv-cat rv-cat-short rv-cat-r-tl" data-wip="Decoration Lamps">
-                <div class="rv-cat-img" data-speed="0.06"
-                     style="background-image:url('images/Lamps/Decoration%20Lamp.jpg')"></div>
-                <span class="rv-cat-label">Decoration Lamp <i class="bi bi-arrow-right"></i></span>
-              </a>
+        <div class="col-sm-6 col-lg-4 reveal" style="--delay:.16s">
+          <div class="rv-feature"><i class="bi bi-circle-half"></i><h3>Both lights at once</h3><p>Turn on both switches when more light is needed.</p></div>
+        </div>
+        <div class="col-sm-6 col-lg-4 reveal" style="--delay:0s">
+          <div class="rv-feature"><i class="bi bi-sun"></i><h3>Two solar panels</h3><p>Charge the battery using sunlight.</p></div>
+        </div>
+        <div class="col-sm-6 col-lg-4 reveal" style="--delay:.08s">
+          <div class="rv-feature"><i class="bi bi-usb-c"></i><h3>Type C charging port</h3><p>Charges the battery from any phone charger.</p></div>
+        </div>
+        <div class="col-sm-6 col-lg-4 reveal" style="--delay:.16s">
+          <div class="rv-feature"><i class="bi bi-battery-charging"></i><h3>Rechargeable battery</h3><p>Keeps the lamp working during brownouts and away from outlets.</p></div>
+        </div>
+      </div>
+
+      <!-- Benefits -->
+      <div class="row g-5 align-items-start rv-block">
+        <div class="col-lg-4 reveal reveal-left">
+          <p class="rv-eyebrow">Why it matters</p>
+          <h3 class="rv-subtitle">Everything one small room needs.</h3>
+          <p class="rv-lead">Made for students in dorms and boarding houses, young adults who read or work at night, families in areas with frequent brownouts, and anyone who cares about saving energy.</p>
+        </div>
+        <div class="col-lg-8">
+          <ul class="rv-benefits list-unstyled row g-3">
+            <li class="col-sm-6 reveal" style="--delay:0s"><i class="bi bi-aspect-ratio"></i><div><strong>Space saving</strong><span>One lamp does the job of a night light and a desk lamp.</span></div></li>
+            <li class="col-sm-6 reveal" style="--delay:.06s"><i class="bi bi-moon"></i><div><strong>Better rest and study</strong><span>A soft light for sleeping and a bright light for focus.</span></div></li>
+            <li class="col-sm-6 reveal" style="--delay:.12s"><i class="bi bi-lightning-charge"></i><div><strong>Brownout ready</strong><span>Works even with no electricity.</span></div></li>
+            <li class="col-sm-6 reveal" style="--delay:.18s"><i class="bi bi-tree"></i><div><strong>Eco friendly</strong><span>Uses free solar power and LED lights that save energy.</span></div></li>
+            <li class="col-sm-6 reveal" style="--delay:.24s"><i class="bi bi-piggy-bank"></i><div><strong>Saves money</strong><span>One lamp instead of two, and lower power use.</span></div></li>
+            <li class="col-sm-6 reveal" style="--delay:.3s"><i class="bi bi-tools"></i><div><strong>Easy to fix</strong><span>The final body comes apart with screws for repairs.</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ VOUCHES ============ -->
+  <section class="rv-vouches rv-section py-5" id="vouches">
+    <div class="container-xl py-lg-4">
+      <div class="rv-section-heading reveal">
+        <span class="line"></span>
+        <h2>Vouches</h2>
+        <span class="line"></span>
+      </div>
+
+      <div class="row g-5 mt-1">
+        <div class="col-lg-4 reveal reveal-left">
+          <p class="rv-eyebrow">We asked before we built</p>
+          <h3 class="rv-subtitle">Vouched for by the people we made it for.</h3>
+          <p class="rv-lead">Before building REVERIE, we interviewed students and young adults from Tuy and Nasugbu, Batangas, and from Italy and Brazil, about their nights.</p>
+          <ul class="rv-stats list-unstyled">
+            <li><span class="rv-stat-num">89%</span><span>have trouble moving around in the dark at night</span></li>
+            <li><span class="rv-stat-num">78%</span><span>want a soft light that is easy to turn on</span></li>
+            <li><span class="rv-stat-num">67%</span><span>prefer a dim light when they sleep</span></li>
+          </ul>
+          <p class="rv-source">Customer validation interviews, 9 respondents, September 2026.</p>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="row g-4">
+            <div class="col-md-6 reveal" style="--delay:0s"><blockquote class="rv-quote"><p>“I prefer dim light when I’m going to sleep.”</p><footer><span>Interview respondent</span><em><i class="bi bi-arrow-return-right"></i> Switch 1: warm white light</em></footer></blockquote></div>
+            <div class="col-md-6 reveal" style="--delay:.08s"><blockquote class="rv-quote"><p>“I turn on the light which makes me completely awake.”</p><footer><span>Interview respondent</span><em><i class="bi bi-arrow-return-right"></i> A soft glow that keeps you sleepy</em></footer></blockquote></div>
+            <div class="col-md-6 reveal" style="--delay:.16s"><blockquote class="rv-quote"><p>“I almost trip on wires and my laptop charger.”</p><footer><span>Interview respondent</span><em><i class="bi bi-arrow-return-right"></i> Battery powered, no cord on the floor</em></footer></blockquote></div>
+            <div class="col-md-6 reveal" style="--delay:.24s"><blockquote class="rv-quote"><p>“I use the flashlight of my phone if I can reach it.”</p><footer><span>Interview respondent</span><em><i class="bi bi-arrow-return-right"></i> A bedside switch, always within reach</em></footer></blockquote></div>
+            <div class="col-md-6 reveal" style="--delay:.32s"><blockquote class="rv-quote"><p>“I bump into furniture and step on things.”</p><footer><span>Interview respondent</span><em><i class="bi bi-arrow-return-right"></i> Enough light to see the room</em></footer></blockquote></div>
+            <div class="col-md-6 reveal" style="--delay:.4s"><blockquote class="rv-quote"><p>“A light source I can easily turn on even while I’m on the bed.”</p><footer><span>Interview respondent</span><em><i class="bi bi-arrow-return-right"></i> Two simple switches on the base</em></footer></blockquote></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leave a vouch -->
+      <div class="row g-4 rv-block align-items-start">
+        <div class="col-lg-5 reveal reveal-left">
+          <form class="rv-form rv-vouch-form" id="vouchForm" novalidate>
+            <p class="rv-eyebrow mb-1">Would you use REVERIE?</p>
+            <h3 class="rv-form-title">Leave a vouch</h3>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="vName" class="form-label">Name</label>
+                <input type="text" id="vName" class="form-control" placeholder="Your name" required autocomplete="name" maxlength="40">
+                <div class="invalid-feedback">Please tell us your name.</div>
+              </div>
+              <div class="col-sm-6">
+                <label for="vUse" class="form-label">I'd use it for</label>
+                <select id="vUse" class="form-select">
+                  <option>Night light</option>
+                  <option>Studying</option>
+                  <option>Both</option>
+                  <option>Brownouts</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="vMsg" class="form-label">Your vouch</label>
+                <textarea id="vMsg" class="form-control" rows="3" placeholder="Why would this lamp help you?" required minlength="10" maxlength="280"></textarea>
+                <div class="invalid-feedback">Your vouch should be at least 10 characters.</div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn rv-btn-glow">Post my vouch <i class="bi bi-hand-thumbs-up"></i></button>
+              </div>
             </div>
-            <div class="col-6 col-lg-12 reveal" style="--delay:.3s">
-              <a href="#" class="rv-cat rv-cat-short rv-cat-r-br" data-wip="Pendant Lamps">
-                <div class="rv-cat-img" data-speed="0.06"
-                     style="background-image:url('images/Lamps/Pendant%20Lamp.jpg')"></div>
-                <span class="rv-cat-label">Pendant Lamp <i class="bi bi-arrow-right"></i></span>
-              </a>
-            </div>
+          </form>
+        </div>
+        <div class="col-lg-7">
+          <div class="rv-vouch-wall" id="vouchWall" aria-live="polite">
+            <p class="rv-vouch-empty" id="vouchEmpty"><i class="bi bi-chat-heart"></i> Your vouch will appear here. Vouches are saved on this device.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ FEATURED COLLECTION ============ -->
-  <section class="rv-featured py-5" id="collection">
-    <div class="rv-featured-glow" data-speed="-0.15"></div>
-    <!-- Abstract art: organic morphing blobs + flowing gold waves -->
-    <div class="rv-art rv-art-collection" data-speed="-0.08" aria-hidden="true">
-      <span class="rv-blob rv-blob-1"></span>
-      <span class="rv-blob rv-blob-2"></span>
-      <span class="rv-blob rv-blob-3"></span>
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-        <g fill="none" stroke="#f3c27a" stroke-linecap="round">
-          <path class="rv-wave" d="M-100 640 C200 540 420 760 720 650 S1200 520 1540 620" stroke-opacity=".28" stroke-width="1.6"/>
-          <path class="rv-wave rv-wave-2" d="M-100 690 C240 600 460 800 760 700 S1220 580 1540 680" stroke-opacity=".18" stroke-width="1.2"/>
-          <path class="rv-wave rv-wave-3" d="M-100 230 C260 320 520 120 820 210 S1240 330 1540 220" stroke-opacity=".2" stroke-width="1.4"/>
-          <path class="rv-wave rv-wave-4" d="M-100 280 C300 360 560 170 860 260 S1260 370 1540 270" stroke-opacity=".12" stroke-width="1"/>
-        </g>
-      </svg>
-    </div>
-    <div class="container-xl py-lg-5 position-relative">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-5 reveal reveal-left">
-          <p class="rv-eyebrow">Featured Collection</p>
-          <h2 class="rv-display">Timeless Design. Lasting Elegance.</h2>
-          <p class="rv-lead">Discover our curated selection of premium lighting pieces, designed to elevate every space.</p>
-          <div class="d-flex flex-wrap align-items-center gap-4 mt-4">
-            <a href="#" class="btn rv-btn-glow" data-wip="All Products">Explore All Products <i class="bi bi-arrow-right"></i></a>
-            <a href="#" class="rv-link" data-wip="Lookbook">View Lookbook</a>
-          </div>
+  <!-- ============ COMING SOON (future product line) ============ -->
+  <section class="rv-future rv-section py-5" id="future">
+    <div class="container-xl py-lg-4">
+      <div class="rv-section-heading reveal">
+        <span class="line"></span>
+        <h2>Coming Soon</h2>
+        <span class="line"></span>
+      </div>
+      <div class="row g-5 mt-1 align-items-center">
+        <div class="col-lg-4 reveal reveal-left">
+          <p class="rv-eyebrow">The REVERIE family is growing</p>
+          <h3 class="rv-subtitle">More lamps for every corner of home.</h3>
+          <p class="rv-lead">The Dual Mode Lamp is our first light. These are the lamps we plan to make next. Vouch for the ones you want, and we'll know where to start.</p>
+          <p class="rv-source"><i class="bi bi-info-circle"></i> These lamps are planned for the future. Photos show the style we're aiming for, not finished products.</p>
         </div>
-
-        <div class="col-lg-7">
+        <div class="col-lg-8">
           <div class="row g-4">
-            <div class="col-6 reveal reveal-zoom" style="--delay:.05s">
-              <article class="rv-product" data-wip="Solace Table Lamp">
-                <div class="rv-product-img"><img src="images/Lamps/Lamp%20Catalog/Table%20Lamp.jpg" alt="Solace Table Lamp with linen shade"></div>
-                <div class="rv-product-body">
-                  <h3>Solace Table Lamp</h3>
-                  <div class="rv-stars">★★★★★ <span>4.5 (176)</span></div>
-                </div>
-                <button class="rv-fav" aria-label="Add Solace Table Lamp to wishlist"><i class="bi bi-heart"></i></button>
+            <div class="col-6 col-md-4 reveal reveal-zoom" style="--delay:0s">
+              <article class="rv-product">
+                <div class="rv-product-img"><img src="images/Lamps/Floor%20Lamp.jfif" alt="Floor lamp concept" loading="lazy"></div>
+                <span class="rv-soon"><i class="bi bi-stars"></i> Planned</span>
+                <div class="rv-product-body"><h3>Floor Lamp</h3><p>Tall, soft light for reading corners.</p>
+                  <button type="button" class="rv-vouch-btn" data-product="Floor Lamp" aria-pressed="false"><i class="bi bi-hand-thumbs-up"></i><span>Vouch</span></button></div>
               </article>
             </div>
-            <div class="col-6 reveal reveal-zoom" style="--delay:.15s">
-              <article class="rv-product" data-wip="Luna Desk Lamp">
-                <div class="rv-product-img"><img src="images/Lamps/Lamp%20Catalog/Circular%20Lamp.avif" alt="Luna Desk Lamp with globe shade"></div>
-                <div class="rv-product-body">
-                  <h3>Luna Desk Lamp</h3>
-                  <div class="rv-stars">★★★★★ <span>4.5 (176)</span></div>
-                </div>
-                <button class="rv-fav" aria-label="Add Luna Desk Lamp to wishlist"><i class="bi bi-heart"></i></button>
+            <div class="col-6 col-md-4 reveal reveal-zoom" style="--delay:.08s">
+              <article class="rv-product">
+                <div class="rv-product-img"><img src="images/Lamps/Lamp%20Catalog/Table%20Lamp.jpg" alt="Table lamp concept with a linen shade" loading="lazy"></div>
+                <span class="rv-soon"><i class="bi bi-stars"></i> Planned</span>
+                <div class="rv-product-body"><h3>Table Lamp</h3><p>A warm accent for side tables.</p>
+                  <button type="button" class="rv-vouch-btn" data-product="Table Lamp" aria-pressed="false"><i class="bi bi-hand-thumbs-up"></i><span>Vouch</span></button></div>
               </article>
             </div>
-            <div class="col-6 reveal reveal-zoom" style="--delay:.25s">
-              <article class="rv-product" data-wip="Ember Bedside Lamp">
-                <div class="rv-product-img"><img src="images/Lamps/Lamp%20Catalog/Bedroom%20Lamp.jpg" alt="Ember Bedside Lamp on a nightstand"></div>
-                <div class="rv-product-body">
-                  <h3>Ember Bedside Lamp</h3>
-                  <div class="rv-stars">★★★★★ <span>4.5 (176)</span></div>
-                </div>
-                <button class="rv-fav" aria-label="Add Ember Bedside Lamp to wishlist"><i class="bi bi-heart"></i></button>
+            <div class="col-6 col-md-4 reveal reveal-zoom" style="--delay:.16s">
+              <article class="rv-product">
+                <div class="rv-product-img"><img src="images/Lamps/Lamp%20Catalog/Circular%20Lamp.avif" alt="Desk lamp concept with a globe shade" loading="lazy"></div>
+                <span class="rv-soon"><i class="bi bi-stars"></i> Planned</span>
+                <div class="rv-product-body"><h3>Desk Lamp</h3><p>Focused light for long study nights.</p>
+                  <button type="button" class="rv-vouch-btn" data-product="Desk Lamp" aria-pressed="false"><i class="bi bi-hand-thumbs-up"></i><span>Vouch</span></button></div>
               </article>
             </div>
-            <div class="col-6 reveal reveal-zoom" style="--delay:.35s">
-              <article class="rv-product" data-wip="Reverie Night Lamp">
-                <div class="rv-product-img"><img src="images/Lamps/Lamp%20Catalog/Bedroom%20Lamp2.jpg" alt="Reverie Night Lamp by a rainy window"></div>
-                <div class="rv-product-body">
-                  <h3>Reverie Night Lamp</h3>
-                  <div class="rv-stars">★★★★★ <span>4.5 (176)</span></div>
-                </div>
-                <button class="rv-fav" aria-label="Add Reverie Night Lamp to wishlist"><i class="bi bi-heart"></i></button>
+            <div class="col-6 col-md-4 reveal reveal-zoom" style="--delay:.24s">
+              <article class="rv-product">
+                <div class="rv-product-img"><img src="images/Lamps/Lamp%20Catalog/Bedroom%20Lamp.jpg" alt="Bedside lamp concept on a nightstand" loading="lazy"></div>
+                <span class="rv-soon"><i class="bi bi-stars"></i> Planned</span>
+                <div class="rv-product-body"><h3>Bedside Lamp</h3><p>A cozy glow for the nightstand.</p>
+                  <button type="button" class="rv-vouch-btn" data-product="Bedside Lamp" aria-pressed="false"><i class="bi bi-hand-thumbs-up"></i><span>Vouch</span></button></div>
+              </article>
+            </div>
+            <div class="col-6 col-md-4 reveal reveal-zoom" style="--delay:.32s">
+              <article class="rv-product">
+                <div class="rv-product-img"><img src="images/Lamps/Pendant%20Lamp.jpg" alt="Pendant lamp concept" loading="lazy"></div>
+                <span class="rv-soon"><i class="bi bi-stars"></i> Planned</span>
+                <div class="rv-product-body"><h3>Pendant Lamp</h3><p>Hanging light for small rooms.</p>
+                  <button type="button" class="rv-vouch-btn" data-product="Pendant Lamp" aria-pressed="false"><i class="bi bi-hand-thumbs-up"></i><span>Vouch</span></button></div>
+              </article>
+            </div>
+            <div class="col-6 col-md-4 reveal reveal-zoom" style="--delay:.4s">
+              <article class="rv-product">
+                <div class="rv-product-img"><img src="images/Lamps/Decoration%20Lamp.jpg" alt="Decoration lamp concept" loading="lazy"></div>
+                <span class="rv-soon"><i class="bi bi-stars"></i> Planned</span>
+                <div class="rv-product-body"><h3>Decoration Lamp</h3><p>Mood lighting that doubles as decor.</p>
+                  <button type="button" class="rv-vouch-btn" data-product="Decoration Lamp" aria-pressed="false"><i class="bi bi-hand-thumbs-up"></i><span>Vouch</span></button></div>
               </article>
             </div>
           </div>
@@ -256,16 +439,16 @@
       <div class="row g-0">
         <div class="col-lg-6 rv-about-left">
           <div class="rv-about-copy reveal reveal-left">
-            <p class="rv-eyebrow">About Reverie</p>
-            <h2 class="rv-display rv-display-sm">Designing a Brighter Tomorrow</h2>
-            <p class="rv-lead">At Reverie, we believe lighting is more than function, it's an expression of style, comfort, and dreams. Our mission is to bring timeless design and innovative lighting into your home, creating spaces that inspire.</p>
-            <a href="#" class="btn rv-btn-outline mt-3" data-wip="Our Story">Our Story</a>
+            <p class="rv-eyebrow">About REVERIE</p>
+            <h2 class="rv-display rv-display-sm">Where Imagination Takes Over</h2>
+            <p class="rv-lead">REVERIE was inspired by the quiet moments when imagination takes over. Our lamps are designed to turn ordinary spaces into warm, peaceful places where people can relax, dream, create and feel at home.</p>
+            <p class="rv-lead">We make lighting for bedrooms and study spaces, starting in the Philippines, then other countries.</p>
           </div>
         </div>
         <div class="col-lg-6 rv-about-right">
           <div class="rv-newsletter reveal reveal-right" style="--delay:.15s">
-            <p class="rv-eyebrow rv-eyebrow-soft">Stay in the Loop</p>
-            <h2 class="rv-news-title">Get Exclusive Updates and Offers.</h2>
+            <p class="rv-eyebrow rv-eyebrow-soft">Stay in the loop</p>
+            <h2 class="rv-news-title">Be the first to know when we launch.</h2>
             <form class="rv-news-form" id="newsletterForm" novalidate>
               <label for="newsEmail" class="visually-hidden">Email address</label>
               <input type="email" id="newsEmail" class="form-control" placeholder="Enter Email Address" required autocomplete="email">
@@ -278,65 +461,171 @@
     </div>
   </section>
 
-  <!-- ============ CONTACT US ============ -->
-  <section class="rv-contact py-5" id="contact">
+  <!-- ============ MISSION, VISION, GOAL, LOGO, COMMITMENT ============ -->
+  <section class="rv-story rv-section py-5" id="story">
+    <div class="container-xl py-lg-4">
+      <div class="row g-4">
+        <div class="col-md-4 reveal" style="--delay:0s">
+          <div class="rv-pillar"><i class="bi bi-compass"></i><h3>Mission</h3><p>To design and create innovative, high quality lighting products that bring comfort, function and beauty into everyday spaces, helping people create places where they can relax, focus and feel inspired.</p></div>
+        </div>
+        <div class="col-md-4 reveal" style="--delay:.1s">
+          <div class="rv-pillar"><i class="bi bi-eye"></i><h3>Vision</h3><p>To become a trusted and innovative lighting brand known for turning ordinary spaces into inspiring and meaningful experiences through thoughtful design and sustainable technology.</p></div>
+        </div>
+        <div class="col-md-4 reveal" style="--delay:.2s">
+          <div class="rv-pillar"><i class="bi bi-flag"></i><h3>Goal</h3><p>To become a leading bedroom lighting brand in the Philippines and expand globally, lighting up homes with innovative and thoughtfully designed lamps.</p></div>
+        </div>
+      </div>
+
+      <div class="row g-4 rv-block">
+        <div class="col-lg-7 reveal reveal-left">
+          <div class="rv-logo-story">
+            <div class="rv-logo-disc"><img src="images/Reverie%20Lighting%20Co.%20Logo.png" alt="REVERIE Lighting Co. logo" loading="lazy"></div>
+            <div>
+              <p class="rv-eyebrow">Behind the logo</p>
+              <h3 class="rv-subtitle">A lamp, a letter and the moon.</h3>
+              <p class="rv-lead">The logo shows a lamp made from a lowercase “r”, which forms the lamp's stand and shade. Behind it is a crescent moon for the night, the time a lamp is used the most. A small pull chain hangs from the shade.</p>
+              <p class="rv-lead mb-0">REVERIE is written in wide, bold capitals with “Lighting Co.” below. Here it glows in warm amber, the color of lamplight.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 reveal reveal-right" style="--delay:.1s">
+          <div class="rv-commit">
+            <i class="bi bi-flower1"></i>
+            <p class="rv-eyebrow">Social commitment</p>
+            <div class="rv-commit-num">40<span>%</span></div>
+            <p class="rv-commit-label">target share of profit for a local farmers' fund</p>
+            <p class="rv-lead mb-0">REVERIE plans to share part of its profit with a fund for local farmers. The final amount will be set once our costs and sales are known.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OUR WORK (classroom outputs) ============ -->
+  <section class="rv-work rv-section py-5" id="work">
     <div class="container-xl py-lg-4">
       <div class="rv-section-heading reveal">
         <span class="line"></span>
-        <h2>Contact Us</h2>
+        <h2>Our Work</h2>
         <span class="line"></span>
       </div>
+      <p class="rv-lead text-center mx-auto mt-3 reveal">REVERIE grew from idea to prototype through research, interviews and testing. Watch our ad and product pitch, and read every step of the journey.</p>
 
-      <div class="row g-5 mt-1 align-items-center">
-        <div class="col-lg-5 reveal reveal-left">
-          <p class="rv-eyebrow">We'd love to hear from you</p>
-          <h3 class="rv-contact-title">Let's light up your space together.</h3>
-          <p class="rv-lead mb-4">Questions about a piece, an order, or a custom lighting idea? Send us a note and our team will get back to you within one business day.</p>
-          <ul class="rv-contact-points list-unstyled">
-            <li><i class="bi bi-chat-heart"></i><div><strong>Personal advice</strong><span>Help choosing the right lamp for any room.</span></div></li>
-            <li><i class="bi bi-box-seam"></i><div><strong>Order support</strong><span>Shipping, returns and order updates.</span></div></li>
-            <li><i class="bi bi-stars"></i><div><strong>Custom pieces</strong><span>Tell us your idea and we'll design it.</span></div></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-7 reveal reveal-right" style="--delay:.15s">
-          <form class="rv-contact-form" id="contactForm" novalidate>
-            <div class="row g-3">
-              <div class="col-sm-6">
-                <label for="cName" class="form-label">Name</label>
-                <input type="text" id="cName" class="form-control" placeholder="Your name" required autocomplete="name">
-                <div class="invalid-feedback">Please tell us your name.</div>
-              </div>
-              <div class="col-sm-6">
-                <label for="cEmail" class="form-label">Email</label>
-                <input type="email" id="cEmail" class="form-control" placeholder="you@example.com" required autocomplete="email">
-                <div class="invalid-feedback">Please enter a valid email address.</div>
-              </div>
-              <div class="col-sm-6">
-                <label for="cPhone" class="form-label">Phone <span class="opacity-50">(optional)</span></label>
-                <input type="tel" id="cPhone" class="form-control" placeholder="Your phone number" autocomplete="tel">
-              </div>
-              <div class="col-sm-6">
-                <label for="cTopic" class="form-label">Topic</label>
-                <select id="cTopic" class="form-select">
-                  <option>Product question</option>
-                  <option>Order &amp; shipping</option>
-                  <option>Custom lighting</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div class="col-12">
-                <label for="cMsg" class="form-label">Message</label>
-                <textarea id="cMsg" class="form-control" rows="5" placeholder="How can we help?" required minlength="10"></textarea>
-                <div class="invalid-feedback">Your message should be at least 10 characters.</div>
-              </div>
-              <div class="col-12 d-flex align-items-center gap-3 flex-wrap">
-                <button type="submit" class="btn rv-btn-glow">Send Message <i class="bi bi-send"></i></button>
-                <span class="rv-contact-msg" id="contactMsg" role="status" aria-live="polite"></span>
-              </div>
+      <div class="row g-4 mt-2">
+        <div class="col-lg-6 reveal reveal-left">
+          <figure class="rv-video">
+            <div class="ratio ratio-16x9">
+              <iframe src="https://drive.google.com/file/d/1UeKFXP6zXnlllwK6BZAhiLM0LyAU6YsE/preview" title="REVERIE advertisement video" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
             </div>
-          </form>
+            <figcaption><div><span class="rv-eyebrow mb-0">Advertisement</span><h3>One lamp, day and night.</h3></div>
+              <a href="https://drive.google.com/file/d/1UeKFXP6zXnlllwK6BZAhiLM0LyAU6YsE/view?usp=sharing" target="_blank" rel="noopener" class="rv-link">Open in Drive</a></figcaption>
+          </figure>
         </div>
+        <div class="col-lg-6 reveal reveal-right" style="--delay:.1s">
+          <figure class="rv-video">
+            <div class="ratio ratio-16x9">
+              <iframe src="https://drive.google.com/file/d/1GQqzOhn7ZBeKAd_Oyot_aUINf9LLhvmO/preview" title="REVERIE product pitch video" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+            <figcaption><div><span class="rv-eyebrow mb-0">Product pitch</span><h3>Meet the Dual Mode Lamp.</h3></div>
+              <a href="https://drive.google.com/file/d/1GQqzOhn7ZBeKAd_Oyot_aUINf9LLhvmO/view?usp=sharing" target="_blank" rel="noopener" class="rv-link">Open in Drive</a></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="rv-block">
+        <p class="rv-eyebrow text-center reveal">The journey, step by step</p>
+        <h3 class="rv-subtitle text-center mb-4 reveal">Documents and outputs</h3>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal" style="--delay:0s">
+            <article class="rv-doc">
+              <span class="rv-doc-num">01</span>
+              <p class="rv-doc-meta">Assignment 4</p>
+              <h4>Ideation Session</h4>
+              <p>Our first meeting, where the team pitched product ideas, including a lamp, and first raised the idea of a business that supports local farmers.</p>
+              <div class="rv-doc-actions">
+                <a href="outputs/Assignment%204.docx" download class="rv-doc-dl"><i class="bi bi-file-earmark-word"></i> Download</a>
+                <a href="https://youtu.be/JVZjLXDf9IU" target="_blank" rel="noopener" class="rv-doc-alt"><i class="bi bi-play-circle"></i> Watch session</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal" style="--delay:.08s">
+            <article class="rv-doc">
+              <span class="rv-doc-num">02</span>
+              <p class="rv-doc-meta">Assignment 5</p>
+              <h4>Customer Validation</h4>
+              <p>Interviews through Messenger and Instagram. 89% have trouble in the dark at night and 78% want a soft, easy light, both above our 70% target. Decision: pursue.</p>
+              <div class="rv-doc-actions">
+                <a href="outputs/Assignment%205%20Reverie%20Customer%20Validation.docx" download class="rv-doc-dl"><i class="bi bi-file-earmark-word"></i> Download</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal" style="--delay:.16s">
+            <article class="rv-doc">
+              <span class="rv-doc-num">03</span>
+              <p class="rv-doc-meta">Assignment 5.1</p>
+              <h4>Customer Persona</h4>
+              <p>Meet Joshua, 20, a college student in Nasugbu, built from interview patterns: he likes dim light, trips over chargers and reaches for his phone flashlight.</p>
+              <div class="rv-doc-actions">
+                <a href="outputs/Assignment%205.1%20Persona.docx" download class="rv-doc-dl"><i class="bi bi-file-earmark-word"></i> Download</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal" style="--delay:0s">
+            <article class="rv-doc">
+              <span class="rv-doc-num">04</span>
+              <p class="rv-doc-meta">Assignment 6</p>
+              <h4>Prototype</h4>
+              <p>Design sketches, the first cardboard model, the build process and the working prototype with solar panels, two LED strips and a Type C port.</p>
+              <div class="rv-doc-actions">
+                <a href="outputs/Assignment%206%20Prototype%20Reverie.docx" download class="rv-doc-dl"><i class="bi bi-file-earmark-word"></i> Download</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal" style="--delay:.08s">
+            <article class="rv-doc">
+              <span class="rv-doc-num">05</span>
+              <p class="rv-doc-meta">Assignment 7</p>
+              <h4>Competitive Advantage</h4>
+              <p>A review of research on how small businesses win: traditional knowledge works best when paired with the ability to adapt and listen to the market.</p>
+              <div class="rv-doc-actions">
+                <a href="outputs/Assignment%207%20Competitive%20Advantage.docx" download class="rv-doc-dl"><i class="bi bi-file-earmark-word"></i> Download</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal" style="--delay:.16s">
+            <article class="rv-doc">
+              <span class="rv-doc-num">06</span>
+              <p class="rv-doc-meta">Assignment 7.1</p>
+              <h4>Value Proposition</h4>
+              <p>How REVERIE compares to night lights, desk lamps, phone flashlights and rechargeable lamps, mapped on the Value Proposition Canvas.</p>
+              <div class="rv-doc-actions">
+                <a href="outputs/Assignment%207.1%20Value%20Proposition%20Reverie.docx" download class="rv-doc-dl"><i class="bi bi-file-earmark-word"></i> Download</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 offset-lg-4 reveal" style="--delay:0s">
+            <article class="rv-doc">
+              <span class="rv-doc-num">07</span>
+              <p class="rv-doc-meta">Assignment 7.2</p>
+              <h4>Market Analysis</h4>
+              <p>Market boundaries, end users, eight competitors and market size. The Philippine LED lighting market is worth about USD 613 million and growing about 13% a year.</p>
+              <div class="rv-doc-actions">
+                <a href="outputs/Assignment%207.2%20Reverie%20Market%20Analysis.docx" download class="rv-doc-dl"><i class="bi bi-file-earmark-word"></i> Download</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv-team reveal">
+        <p class="rv-eyebrow text-center">The team behind REVERIE</p>
+        <ul class="list-unstyled">
+          <li>Niel Francis Benedict J. Betita</li>
+          <li>Margarette M. Perez</li>
+          <li>Lindon M. Arinton</li>
+          <li>Ivan S. Cabatian</li>
+          <li>King Dando</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -350,52 +639,96 @@
             <img src="images/Reverie%20Lighting%20Co.%20Logo.png" alt="" class="rv-footer-logo">
             <span class="rv-footer-brand">Reverie <em>lighting Co.</em></span>
           </a>
-          <p class="rv-footer-text mt-3">Timeless lighting pieces designed to bring warmth, style and a little dreaming into every space.</p>
+          <p class="rv-footer-text mt-3">One lamp, day and night. Lighting for bedrooms and study spaces in the Philippines.</p>
           <div class="d-flex gap-3 rv-social mt-3">
-            <a href="#" data-wip="Instagram" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" data-wip="TikTok" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
             <a href="#" data-wip="Facebook" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" data-wip="Pinterest" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+            <a href="#" data-wip="Instagram" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
           </div>
         </div>
 
         <div class="col-lg-3 col-md-6 col-6">
           <h3 class="rv-footer-title">Explore</h3>
           <ul class="list-unstyled rv-footer-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#categories">Shop</a></li>
-            <li><a href="#collection">Collection</a></li>
+            <li><a href="#lamp">The Lamp</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#vouches">Vouches</a></li>
+            <li><a href="#future">Coming Soon</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#work">Our Work</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-5 col-md-12" id="contact-info">
-          <h3 class="rv-footer-title">Contact Us</h3>
-          <ul class="list-unstyled rv-footer-contact">
-            <li><i class="bi bi-envelope"></i><a href="mailto:betitaniel9@gmail.com">reverielighting@lighting.com</a></li>
-            <li><i class="bi bi-telephone"></i><a href="tel:+10000000000">09566632253</a></li>
-            <li><i class="bi bi-geo-alt"></i><span>0403 Sitio Palico, Bilaran, Nasugbu, Batangas</span></li>
-            <li><i class="bi bi-clock"></i><span>Mon–Sat, 9:00 AM – 6:00 PM</span></li>
-          </ul>
+        <div class="col-lg-5 col-md-12">
+          <h3 class="rv-footer-title">Soon on</h3>
+          <div class="rv-shops">
+            <a href="#" data-wip="TikTok Shop">TikTok Shop</a>
+            <a href="#" data-wip="Facebook">Facebook</a>
+            <a href="#" data-wip="Instagram">Instagram</a>
+            <a href="#" data-wip="Shopee">Shopee</a>
+            <a href="#" data-wip="Lazada">Lazada</a>
+          </div>
+          <p class="rv-footer-text mt-3">Official store links and contact details will be shared when REVERIE launches.</p>
         </div>
       </div>
 
       <div class="rv-footer-bottom d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-        <span>© <span id="year"></span> Reverie Lighting Co. All rights reserved.</span>
+        <span>© <span id="year"></span> REVERIE Lighting Company. All rights reserved.</span>
         <a href="#home" class="rv-back-top">Back to top <i class="bi bi-arrow-up"></i></a>
       </div>
     </div>
   </footer>
 
-  <!-- ============ WORK IN PROGRESS MODAL ============ -->
+  <!-- ============ HOW IT WAS MADE (animated popup) ============ -->
+  <div class="modal fade rv-making-modal" id="makingModal" tabindex="-1" aria-labelledby="makingTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+      <div class="modal-content rv-modal rv-making-content">
+        <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-body rv-making-body">
+          <p class="rv-eyebrow mb-1 rv-making-in" style="--i:0">How it was made</p>
+          <h3 id="makingTitle" class="rv-making-title rv-making-in" style="--i:0">From Sketch to Lamp</h3>
+          <p class="rv-wip-text rv-making-lead rv-making-in" style="--i:1">Every REVERIE lamp starts on paper. Here is how our first one went from a drawing to a working prototype.</p>
+          <div class="rv-making-line" aria-hidden="true"><span></span></div>
+          <div class="row g-4 rv-steps">
+            <div class="col-6 col-lg-3">
+              <figure class="rv-step" style="--i:0">
+                <div class="rv-step-img rv-step-img-light"><img src="images/prototype/sketch-exploded.jpg" alt="Hand-drawn exploded view of the lamp: solar panels, head with LED strips, column, base lid and base"></div>
+                <figcaption><span class="rv-step-num">01</span><h4>Sketch</h4><p>We drew the lamp taken apart, then from the front, top and back, to plan every part.</p></figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="rv-step" style="--i:1">
+                <div class="rv-step-img"><img src="images/prototype/cardboard-prototype.jpg" alt="First cardboard prototype made from pizza boxes"></div>
+                <figcaption><span class="rv-step-num">02</span><h4>Cardboard model</h4><p>Pizza boxes, glue and tape showed us the size and balance. Lesson: a wide, heavy base so it never tips.</p></figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="rv-step" style="--i:2">
+                <div class="rv-step-img"><img src="images/prototype/working-prototype.jpg" alt="Working prototype with two solar panels on top, an LED strip around the head and two switches on the base"></div>
+                <figcaption><span class="rv-step-num">03</span><h4>Working prototype</h4><p>Two solar panels, warm white and white LED strips, two switches, two 18650 batteries, a Type C module and a booster module.</p></figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="rv-step" style="--i:3">
+                <div class="rv-step-img rv-step-img-3d"><img src="images/prototype/3d-model.jpg" alt="3D model of the final REVERIE Dual Mode Lamp"></div>
+                <figcaption><span class="rv-step-num">04</span><h4>Final design</h4><p>The final body will be 3D printed in PLA and held together with screws, so it can be opened and repaired.</p></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ COMING SOON MODAL (shop and social links) ============ -->
   <div class="modal fade" id="wipModal" tabindex="-1" aria-labelledby="wipTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content rv-modal">
         <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
         <div class="rv-wip-bulb" aria-hidden="true"><i class="bi bi-lightbulb"></i></div>
         <p class="rv-eyebrow mb-1" id="wipSection">Shop</p>
-        <h3 id="wipTitle">Work in Progress</h3>
-        <p class="rv-wip-text">We're still polishing this part of Reverie. Check back soon, it'll be worth the wait.</p>
+        <h3 id="wipTitle">Coming Soon</h3>
+        <p class="rv-wip-text">We're getting the Dual Mode Lamp ready for launch. Our page here opens soon, so check back.</p>
         <div class="rv-progress" aria-hidden="true"><span></span></div>
         <button type="button" class="btn rv-btn-glow mt-4" data-bs-dismiss="modal">Got it</button>
       </div>
@@ -406,7 +739,7 @@
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
     <div id="rvToast" class="toast rv-toast" role="status" aria-live="polite" aria-atomic="true">
       <div class="toast-body d-flex align-items-center gap-2">
-        <i class="bi bi-heart-fill"></i><span id="rvToastText">Added to wishlist</span>
+        <i class="bi bi-hand-thumbs-up-fill"></i><span id="rvToastText">Thanks for your vouch!</span>
       </div>
     </div>
   </div>
