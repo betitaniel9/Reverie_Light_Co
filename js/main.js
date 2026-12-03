@@ -393,24 +393,31 @@
     document.body.appendChild(flies);
   }
 
-  /* ---------- Cute light cursor: a glowing arrow with a trailing light pool ---------- */
+  /* ---------- Cute light cursor: a tiny REVERIE lamp that lights up when you click ---------- */
   if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.documentElement.classList.add("rv-has-cursor");
     const dot = document.createElement("div");
     const halo = document.createElement("div");
-    // two shapes: a pointer arrow (tip at 2,2) and, over clickable things, a pointing hand (fingertip at 9,1.5);
-    // CSS lines each tip up with the mouse position
+    // a tiny REVERIE lamp; the bright dot at (3, 3) is the click point, which CSS lines up with the mouse position
     dot.innerHTML =
-      '<svg class="rv-cur-arrow" viewBox="0 0 22 28" width="22" height="28">' +
+      '<svg viewBox="0 0 26 30" width="31" height="36">' +
       '<defs>' +
-      '<linearGradient id="rvArrowWarm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#ffe2b0"/><stop offset="1" stop-color="#f3b25e"/></linearGradient>' +
-      '<linearGradient id="rvArrowCool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef3ff"/><stop offset="1" stop-color="#c9d8ff"/></linearGradient>' +
+      '<linearGradient id="rvLampBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc6b9"/><stop offset=".4" stop-color="#f6f1ea"/><stop offset="1" stop-color="#b3a99c"/></linearGradient>' +
+      '<linearGradient id="rvLampTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f3"/><stop offset="1" stop-color="#e3dbd0"/></linearGradient>' +
+      '<linearGradient id="rvConeWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb04a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="rvConeCool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3ff" stop-opacity=".75"/><stop offset="1" stop-color="#eef3ff" stop-opacity="0"/></linearGradient>' +
+      '<radialGradient id="rvBloom"><stop offset="0" stop-color="#ffd59a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd59a" stop-opacity="0"/></radialGradient>' +
       '</defs>' +
-      '<path class="rv-arrow-fill rv-arrow-edge" d="M2 2 L2 22.5 L7.4 17.4 L10.9 25.6 L14.7 24 L11.2 15.9 L18.6 15.9 Z" stroke-width="1.2" stroke-linejoin="round"/>' +
-      '</svg>' +
-      '<svg class="rv-cur-hand" viewBox="0 0 24 28" width="24" height="28">' +
-      '<path class="rv-arrow-fill rv-arrow-edge" stroke-width="1.2" stroke-linejoin="round" d="M9 1.5 C10.4 1.5 11.3 2.5 11.3 3.9 V11 C11.7 10.6 12.3 10.4 12.9 10.4 C14 10.4 14.8 11.1 15 12 C15.4 11.7 15.9 11.5 16.5 11.5 C17.6 11.5 18.4 12.3 18.6 13.2 C19 13 19.4 12.9 19.8 12.9 C21.1 12.9 22 13.9 22 15.2 V19.5 C22 23.5 19.3 26.5 15.3 26.5 H12.6 C10.3 26.5 8.6 25.6 7.3 23.9 L2.9 18 C2.2 17 2.4 15.7 3.3 15 C4.2 14.3 5.5 14.4 6.2 15.3 L6.7 15.9 V3.9 C6.7 2.5 7.6 1.5 9 1.5 Z"/>' +
-      '<path class="rv-hand-lines" d="M11.3 11 V16.2 M15 12 V16.4 M18.6 13.2 V16.6"/>' +
+      '<circle class="rv-cl-bloom" cx="14" cy="10" r="12" fill="url(#rvBloom)"/>' +
+      '<path class="rv-cl-cone" d="M6 11.5 H22 L26 29 H2 Z" fill="url(#rvConeWarm)"/>' +
+      '<path class="rv-cl-cone-cool" d="M5 8 H23 L27 29.5 H1 Z" fill="url(#rvConeCool)"/>' +
+      '<path class="rv-cl-body" d="M8 24.5 V27.2 A6 1.6 0 0 0 20 27.2 V24.5 Z"/><ellipse class="rv-cl-top" cx="14" cy="24.5" rx="6" ry="1.6"/>' +
+      '<rect class="rv-cl-body" x="13" y="11" width="2" height="13.6"/>' +
+      '<path class="rv-cl-body" d="M5 6 V11 A9 2.4 0 0 0 23 11 V6 Z"/><ellipse class="rv-cl-top" cx="14" cy="6" rx="9" ry="2.4"/>' +
+      '<path class="rv-cl-panel" d="M8.6 5.1 H12.8 L12.7 6.9 H8.1 Z M15.2 5.1 H19.4 L19.9 6.9 H15.3 Z"/>' +
+      '<path class="rv-cl-ring" d="M5 7.8 A9 2.4 0 0 0 23 7.8"/>' +
+      '<path class="rv-cl-warm" d="M6 11.7 A8 2 0 0 0 22 11.7"/>' +
+      '<circle class="rv-cl-tip" cx="3" cy="3" r="1.5"/>' +
       '</svg>';
     dot.className = "rv-cursor is-hidden";
     halo.className = "rv-cursor-halo is-hidden";
@@ -461,8 +468,15 @@
         });
       }
     });
-    document.addEventListener("mousedown", () => setBoth("is-down", true));
-    document.addEventListener("mouseup", () => setBoth("is-down", false));
+    // click: the lamp switches on, then fades off a moment after the button is released
+    let litTimer;
+    document.addEventListener("mousedown", () => {
+      clearTimeout(litTimer);
+      setBoth("is-lit", true);
+    });
+    document.addEventListener("mouseup", () => {
+      litTimer = setTimeout(() => setBoth("is-lit", false), 450);
+    });
     document.addEventListener("click", (e) => {
       if (e.target instanceof Element && e.target.closest(NATIVE)) return;
       burst(e.clientX, e.clientY, { count: 7, spread: 26, color: dot.classList.contains("is-cool") ? "#e6eeff" : "#f3c27a" });

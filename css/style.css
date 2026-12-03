@@ -1242,46 +1242,53 @@ html.rv-has-cursor input, html.rv-has-cursor textarea { cursor: text !important;
   transition: opacity .3s ease;
 }
 .rv-cursor { width: 0; height: 0; }
-/* two glowing shapes: an arrow, and a pointing hand over anything clickable.
-   Each is offset so its tip (arrow point / fingertip) sits exactly on the mouse position. */
+/* the lamp cursor: a tiny REVERIE lamp. The bright dot at its top-left corner is the exact click point. */
 .rv-cursor svg {
   position: absolute;
+  left: -3.6px; top: -3.6px;
+  width: 31px; height: 36px;
   overflow: visible;
-  filter: drop-shadow(0 0 3px rgba(255, 205, 130, .95)) drop-shadow(0 0 9px rgba(232, 162, 74, .7));
-  animation: arrowGlow 2.8s ease-in-out infinite;
-  transition: scale .28s cubic-bezier(.3, 1.6, .5, 1), opacity .18s ease, rotate .28s cubic-bezier(.3, 1.6, .5, 1);
+  transform-origin: 3.6px 3.6px;
+  filter: drop-shadow(0 0 2px rgba(255, 205, 130, .5)) drop-shadow(0 2px 4px rgba(0, 0, 0, .5));
+  transition: scale .28s cubic-bezier(.3, 1.6, .5, 1), rotate .28s cubic-bezier(.3, 1.6, .5, 1), filter .25s ease;
 }
-.rv-cursor .rv-cur-arrow { left: -2px; top: -2px; width: 22px; height: 28px; transform-origin: 2px 2px; }
-.rv-cursor .rv-cur-hand { left: -9px; top: -1.5px; width: 24px; height: 28px; transform-origin: 9px 1.5px; opacity: 0; scale: .5; rotate: -20deg; }
-.rv-cursor .rv-arrow-fill { fill: url(#rvArrowWarm); transition: fill .3s; }
-.rv-cursor .rv-arrow-edge { stroke: #7a3a12; transition: stroke .3s; }
-.rv-cursor .rv-hand-lines { fill: none; stroke: #7a3a12; stroke-width: 1; stroke-linecap: round; opacity: .55; }
-/* hovering something clickable: the arrow pops away and the hand pops in */
-.rv-cursor.is-hover .rv-cur-arrow { opacity: 0; scale: .5; rotate: 20deg; }
-.rv-cursor.is-hover .rv-cur-hand { opacity: 1; scale: 1; rotate: 0deg; animation-duration: 1.2s; }
-.rv-cursor-halo.is-down::before { scale: .7; }
-.rv-cursor.is-down .rv-cur-arrow { scale: .9; }
-.rv-cursor.is-hover.is-down .rv-cur-hand { scale: .84; }  /* a little "tap" */
-.rv-cursor.is-cool .rv-hand-lines { stroke: #4a5a7a; }
-.rv-cursor.is-cool svg { filter: drop-shadow(0 0 3px rgba(235, 242, 255, .95)) drop-shadow(0 0 9px rgba(200, 215, 255, .7)); animation: none; }
-.rv-cursor.is-cool .rv-arrow-fill { fill: url(#rvArrowCool); }
-.rv-cursor.is-cool .rv-arrow-edge { stroke: #4a5a7a; }
-@keyframes arrowGlow {
-  0%, 100% { filter: drop-shadow(0 0 3px rgba(255, 205, 130, .95)) drop-shadow(0 0 9px rgba(232, 162, 74, .7)); }
-  50% { filter: drop-shadow(0 0 5px rgba(255, 215, 150, 1)) drop-shadow(0 0 16px rgba(232, 162, 74, .85)); }
-}
+.rv-cl-body { fill: url(#rvLampBody); stroke: #5a2a0c; stroke-width: .7; stroke-linejoin: round; }
+.rv-cl-top { fill: url(#rvLampTop); stroke: #5a2a0c; stroke-width: .7; }
+.rv-cl-panel { fill: #24345c; }
+.rv-cl-tip { fill: #fff; filter: drop-shadow(0 0 2px #ffd38f); animation: tipTwinkle 2.2s ease-in-out infinite; }
+.rv-cl-ring { fill: none; stroke: #b6bccb; stroke-width: 1.1; stroke-linecap: round; transition: stroke .2s; }
+.rv-cl-warm { fill: none; stroke: #7a5236; stroke-width: 1.1; stroke-linecap: round; transition: stroke .2s; }
+.rv-cl-cone, .rv-cl-cone-cool, .rv-cl-bloom { opacity: 0; transition: opacity .25s ease; }
+@keyframes tipTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+/* over something clickable: the lamp nods and its warm light glows softly, ready to switch on */
+.rv-cursor.is-hover svg { scale: 1.12; rotate: -8deg; }
+.rv-cursor.is-hover .rv-cl-warm { stroke: #e8a24a; }
+.rv-cursor.is-hover .rv-cl-cone { opacity: .35; }
+
+/* click: the lamp lights up */
+.rv-cursor.is-lit svg { filter: drop-shadow(0 0 4px rgba(255, 215, 150, 1)) drop-shadow(0 0 14px rgba(232, 162, 74, .9)); scale: 1.18; }
+.rv-cursor.is-lit .rv-cl-warm { stroke: #ffc066; }
+.rv-cursor.is-lit .rv-cl-ring { stroke: #fff; }
+.rv-cursor.is-lit .rv-cl-cone, .rv-cursor.is-lit .rv-cl-bloom { opacity: 1; }
+.rv-cursor.is-lit.is-cool .rv-cl-cone { opacity: 0; }
+.rv-cursor.is-lit.is-cool .rv-cl-cone-cool { opacity: 1; }
+.rv-cursor.is-lit.is-cool svg { filter: drop-shadow(0 0 4px rgba(240, 245, 255, 1)) drop-shadow(0 0 14px rgba(200, 215, 255, .9)); }
+
+/* soft light pool around the lamp; it blooms when the lamp switches on */
 .rv-cursor-halo { width: 0; height: 0; }
-.rv-cursor-halo::before { /* soft light pool that trails behind the arrow */
+.rv-cursor-halo::before {
   content: "";
   position: absolute;
-  left: -16px; top: -16px;
-  width: 32px; height: 32px;
+  left: -2px; top: 0;
+  width: 36px; height: 36px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 190, 110, .2), rgba(255, 190, 110, 0) 70%);
-  transition: scale .35s cubic-bezier(.3, 1.4, .5, 1), background .3s;
+  background: radial-gradient(circle, rgba(255, 190, 110, .16), rgba(255, 190, 110, 0) 70%);
+  transition: scale .4s cubic-bezier(.3, 1.4, .5, 1), background .3s;
 }
-.rv-cursor-halo.is-hover::before { scale: 1.8; background: radial-gradient(circle, rgba(255, 190, 110, .26), rgba(255, 190, 110, 0) 70%); }
-.rv-cursor-halo.is-cool::before { background: radial-gradient(circle, rgba(220, 232, 255, .26), rgba(220, 232, 255, 0) 70%); }
+.rv-cursor-halo.is-hover::before { scale: 1.5; background: radial-gradient(circle, rgba(255, 190, 110, .24), rgba(255, 190, 110, 0) 70%); }
+.rv-cursor-halo.is-lit::before { scale: 3; background: radial-gradient(circle, rgba(255, 196, 120, .38), rgba(255, 196, 120, 0) 70%); }
+.rv-cursor-halo.is-lit.is-cool::before { background: radial-gradient(circle, rgba(225, 235, 255, .36), rgba(225, 235, 255, 0) 70%); }
 .rv-cursor.is-hidden, .rv-cursor-halo.is-hidden { opacity: 0; }
 
 /* sparks: used by the cursor trail, switch flicks and vouches */
